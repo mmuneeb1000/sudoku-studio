@@ -482,15 +482,17 @@ export default function App() {
     setShowHelp(false);
   };
   return (
-    <div className={`app theme-${theme}${dark ? " dark" : ""}`}>
-      <header className="topbar">
+    <div
+      className={`app theme-${theme}${dark ? " dark" : ""} min-h-screen w-full transition-colors duration-300`}
+    >
+      <header className="topbar sticky top-0 z-10 flex h-[72px] w-full items-center justify-between px-4 sm:px-7 lg:px-[max(calc((100vw-1220px)/2),28px)]">
         <a className="brand" href="#home" onClick={(e) => e.preventDefault()}>
           <span className="brand-mark">S</span>
           <span>
             Sudoku<span className="brand-light"> Studio</span>
           </span>
         </a>
-        <div className="top-actions">
+        <div className="top-actions flex items-center gap-1.5">
           <button
             className="icon-btn"
             title="How to play"
@@ -514,8 +516,8 @@ export default function App() {
           </button>
         </div>
       </header>
-      <main className="main-wrap">
-        <section className="intro">
+      <main className="main-wrap mx-auto w-full max-w-[1220px] px-4 pb-5 pt-8 sm:px-7 sm:pt-10">
+        <section className="intro mb-7 flex flex-col items-start justify-between gap-5 sm:mb-8 sm:flex-row sm:items-end">
           <div>
             <div className="eyebrow">
               <Sparkles size={13} /> YOUR DAILY MOMENT OF FOCUS
@@ -546,11 +548,11 @@ export default function App() {
             </button>
           </div>
         </section>
-        <section className="game-layout">
+        <section className="game-layout grid w-full grid-cols-1 items-start gap-5 lg:grid-cols-[208px_minmax(400px,590px)_208px] lg:justify-between lg:gap-6">
           <aside className="side-panel left-panel">
             <div className="panel-heading">NEW GAME</div>
             <h3>Choose your level</h3>
-            <div className="difficulty-list">
+            <div className="difficulty-list grid grid-cols-2 gap-1 sm:grid-cols-1">
               {(["Easy", "Medium", "Hard", "Expert"] as Difficulty[]).map(
                 (d, i) => (
                   <button
@@ -596,7 +598,7 @@ export default function App() {
               </p>
             </div>
           </aside>
-          <section className="board-column">
+          <section className="board-column mx-auto w-full min-w-0 max-w-[590px]">
             <div className="game-meta">
               <div className="meta-item">
                 <span>TIME</span>
@@ -735,7 +737,7 @@ export default function App() {
                 </div>
               )}
             </div>
-            <div className="board-controls">
+            <div className="board-controls flex flex-wrap items-center gap-1.5">
               <button
                 className={noteMode ? "tool-btn active" : "tool-btn"}
                 onClick={() => setNoteMode((v) => !v)}
@@ -772,7 +774,7 @@ export default function App() {
                 <Lightbulb size={16} /> Hint
               </button>
             </div>
-            <div className="number-pad">
+            <div className="number-pad grid grid-cols-9 gap-1.5 sm:gap-2">
               {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
                 <button
                   key={n}
@@ -827,7 +829,7 @@ export default function App() {
             <div className="number-status">
               <h3>Number tracker</h3>
               <p>How many of each number are placed.</p>
-              <div className="tracker-grid">
+              <div className="tracker-grid grid grid-cols-3 gap-1.5">
                 {remaining.map((count, i) => (
                   <div className={count === 9 ? "tracker-done" : ""} key={i}>
                     <b>{i + 1}</b>
@@ -853,7 +855,7 @@ export default function App() {
             </div>
           </aside>
         </section>
-        <footer className="footer">
+        <footer className="footer mt-8 flex flex-wrap items-center gap-4 border-t pt-4 text-xs">
           <span>© 2026 Sudoku Studio</span>
           <span>Made for a clearer mind.</span>
           <div>
@@ -961,7 +963,7 @@ export default function App() {
                 <div className="modal-kicker">YOUR JOURNEY</div>
                 <h2>Statistics</h2>
                 <p className="modal-sub">A little progress adds up.</p>
-                <div className="stats-grid">
+                <div className="stats-grid grid grid-cols-2 gap-2.5">
                   <div>
                     <b>{stats.played}</b>
                     <span>Games played</span>
