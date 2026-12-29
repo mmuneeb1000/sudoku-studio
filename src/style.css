@@ -1397,3 +1397,250 @@ h3 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Full puzzle palette themes: theme selection now recolours the board itself. */
+.app.theme-ocean {
+  --board-bg: #f5f9fc;
+  --cell-bg: #fbfdff;
+  --cell-text: #29465b;
+  --cell-given: #203c52;
+  --cell-entered: #39799c;
+  --cell-border: #d4e2eb;
+  --cell-related: #edf4f8;
+  --cell-same: #dceaf2;
+  --cell-selected: #c9dfed;
+  --cell-selected-text: #204e6c;
+  --board-line: #6d91a8;
+  --board-accent: #5487a8;
+  --number-bg: #f8fbfd;
+}
+.app.theme-lavender {
+  --board-bg: #f8f6fb;
+  --cell-bg: #fdfcff;
+  --cell-text: #514568;
+  --cell-given: #403452;
+  --cell-entered: #806aa8;
+  --cell-border: #e3dced;
+  --cell-related: #f2eff7;
+  --cell-same: #e8e0f1;
+  --cell-selected: #dcd0eb;
+  --cell-selected-text: #4d3d69;
+  --board-line: #9888b5;
+  --board-accent: #8d7db2;
+  --number-bg: #fbf9fd;
+}
+.app.theme-terracotta {
+  --board-bg: #fbf7f4;
+  --cell-bg: #fffdfb;
+  --cell-text: #654b40;
+  --cell-given: #50392f;
+  --cell-entered: #a56750;
+  --cell-border: #eadbd3;
+  --cell-related: #f7f0ec;
+  --cell-same: #f0e1d9;
+  --cell-selected: #e9cfc2;
+  --cell-selected-text: #704532;
+  --board-line: #b98a76;
+  --board-accent: #b87862;
+  --number-bg: #fdfaf8;
+}
+.app.theme-sage {
+  --board-bg: #f5f8f5;
+  --cell-bg: #fff;
+  --cell-text: #283c4e;
+  --cell-given: #293b4b;
+  --cell-entered: #56816d;
+  --cell-border: #dce5df;
+  --cell-related: #f1f5f2;
+  --cell-same: #e5eee9;
+  --cell-selected: #dce9e2;
+  --cell-selected-text: #244a38;
+  --board-line: #83998b;
+  --board-accent: #719783;
+  --number-bg: #fff;
+}
+.app[class*="theme-"] .board-shell {
+  background: var(--board-bg);
+  border-color: var(--cell-border);
+}
+.app[class*="theme-"] .sudoku-board {
+  background: var(--cell-bg);
+  border-color: var(--board-line);
+}
+.app[class*="theme-"] .cell {
+  background: var(--cell-bg);
+  color: var(--cell-text);
+  border-color: var(--cell-border);
+}
+.app[class*="theme-"] .cell.given {
+  color: var(--cell-given);
+}
+.app[class*="theme-"] .cell.entered {
+  color: var(--cell-entered);
+}
+.app[class*="theme-"] .cell.related {
+  background: var(--cell-related);
+}
+.app[class*="theme-"] .cell.same-number {
+  background: var(--cell-same);
+}
+.app[class*="theme-"] .cell.selected {
+  background: var(--cell-selected) !important;
+  color: var(--cell-selected-text);
+  box-shadow: inset 0 0 0 2px var(--board-accent);
+}
+.app[class*="theme-"] .cell.box-right {
+  border-right-color: var(--board-line);
+}
+.app[class*="theme-"] .cell.box-bottom {
+  border-bottom-color: var(--board-line);
+}
+.app[class*="theme-"] .cell:focus-visible {
+  outline-color: var(--board-accent);
+}
+.app[class*="theme-"] .pencil-grid {
+  color: var(--cell-entered);
+}
+.app[class*="theme-"] .number-key {
+  background: var(--number-bg);
+  border-color: var(--cell-border);
+  color: var(--cell-text);
+}
+.app[class*="theme-"] .number-key:hover {
+  border-color: var(--board-accent);
+  background: var(--cell-related);
+}
+.app[class*="theme-"] .progress-track span {
+  background: var(--board-accent);
+}
+.app[class*="theme-"] .board-overlay {
+  background: color-mix(in srgb, var(--board-bg) 93%, transparent);
+}
+.app[class*="theme-"] .tool-btn.active {
+  background: var(--cell-same);
+  border-color: var(--cell-border);
+  color: var(--cell-selected-text);
+}
+.app[class*="theme-"] .session-icon {
+  background: var(--cell-related);
+  color: var(--board-accent);
+}
+
+/* Dark versions keep each palette visible across the complete puzzle grid. */
+.dark.theme-sage {
+  --board-bg: #202a35;
+  --cell-bg: #202a35;
+  --cell-text: #e6edf4;
+  --cell-given: #f0f3f7;
+  --cell-entered: #a1d0b4;
+  --cell-border: #3b4652;
+  --cell-related: #293744;
+  --cell-same: #31463d;
+  --cell-selected: #365447;
+  --cell-selected-text: #eafff0;
+  --board-line: #65796e;
+  --board-accent: #8db99b;
+  --number-bg: #222d38;
+}
+.dark.theme-ocean {
+  --board-bg: #1c2933;
+  --cell-bg: #202d38;
+  --cell-text: #e1edf5;
+  --cell-given: #f2f8fc;
+  --cell-entered: #91c7e5;
+  --cell-border: #354b5a;
+  --cell-related: #263d4b;
+  --cell-same: #2d4b5d;
+  --cell-selected: #29485a;
+  --cell-selected-text: #e2f4ff;
+  --board-line: #66869a;
+  --board-accent: #79b0d0;
+  --number-bg: #22313d;
+}
+.dark.theme-lavender {
+  --board-bg: #272330;
+  --cell-bg: #2b2735;
+  --cell-text: #eee9f7;
+  --cell-given: #faf6ff;
+  --cell-entered: #c2b0e5;
+  --cell-border: #443b51;
+  --cell-related: #362f43;
+  --cell-same: #453a56;
+  --cell-selected: #403650;
+  --cell-selected-text: #f0e9ff;
+  --board-line: #796a91;
+  --board-accent: #b09bd8;
+  --number-bg: #302b3b;
+}
+.dark.theme-terracotta {
+  --board-bg: #302622;
+  --cell-bg: #352a26;
+  --cell-text: #f4e9e3;
+  --cell-given: #fff8f3;
+  --cell-entered: #e2a88e;
+  --cell-border: #514039;
+  --cell-related: #44312c;
+  --cell-same: #5a4036;
+  --cell-selected: #50372f;
+  --cell-selected-text: #ffede5;
+  --board-line: #98715f;
+  --board-accent: #d39578;
+  --number-bg: #3a2d28;
+}
+.dark.app[class*="theme-"] .board-shell {
+  background: var(--board-bg);
+  border-color: var(--cell-border);
+}
+.dark.app[class*="theme-"] .sudoku-board {
+  background: var(--cell-bg);
+  border-color: var(--board-line);
+}
+.dark.app[class*="theme-"] .cell {
+  background: var(--cell-bg);
+  color: var(--cell-text);
+  border-color: var(--cell-border);
+}
+.dark.app[class*="theme-"] .cell.given {
+  color: var(--cell-given);
+}
+.dark.app[class*="theme-"] .cell.entered {
+  color: var(--cell-entered);
+}
+.dark.app[class*="theme-"] .cell.related {
+  background: var(--cell-related);
+}
+.dark.app[class*="theme-"] .cell.same-number {
+  background: var(--cell-same);
+}
+.dark.app[class*="theme-"] .cell.selected {
+  background: var(--cell-selected) !important;
+  color: var(--cell-selected-text);
+  box-shadow: inset 0 0 0 2px var(--board-accent);
+}
+.dark.app[class*="theme-"] .cell.box-right {
+  border-right-color: var(--board-line);
+}
+.dark.app[class*="theme-"] .cell.box-bottom {
+  border-bottom-color: var(--board-line);
+}
+.dark.app[class*="theme-"] .number-key {
+  background: var(--number-bg);
+  border-color: var(--cell-border);
+  color: var(--cell-text);
+}
+.dark.app[class*="theme-"] .number-key:hover {
+  background: var(--cell-related);
+  border-color: var(--board-accent);
+}
+.dark.app[class*="theme-"] .tool-btn.active {
+  background: var(--cell-same);
+  border-color: var(--cell-border);
+  color: var(--cell-selected-text);
+}
+.dark.app[class*="theme-"] .session-icon {
+  background: var(--cell-related);
+  color: var(--board-accent);
+}
+.dark.app[class*="theme-"] .progress-track span {
+  background: var(--board-accent);
+}
